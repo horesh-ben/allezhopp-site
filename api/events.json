@@ -1,8 +1,8 @@
 {
- "generated": "2026-11-29",
+ "generated": "2026-11-30",
  "source": "https://allezhopp.ch",
  "about": "Events in Switzerland that recruit volunteers, checked on the organizers' own pages. status_at_build is the status when this file was built; 'open' is only reliable for 72 hours after verified_at. Live status: MCP server https://rnwecpchtrzkbrnkdhvt.supabase.co/functions/v1/mcp or https://allezhopp.ch/llms.txt. People apply on apply_url (the organizer's site).",
- "count": 227,
+ "count": 226,
  "events": [
   {
    "id": "2e1d42d6-3ba1-5fb0-a1c1-375822e698bc",
@@ -398,42 +398,6 @@
     "de": "https://allezhopp.ch/de/veranstaltungen/championnat-du-monde-d-echecs-fide-2026/",
     "it": "https://allezhopp.ch/it/eventi/championnat-du-monde-d-echecs-fide-2026/",
     "en": "https://allezhopp.ch/en/events/championnat-du-monde-d-echecs-fide-2026/"
-   }
-  },
-  {
-   "id": "826c0c9f-2774-5ac4-9d14-06baa39972ad",
-   "event_id": "004d8d85-ced7-5f27-90e1-4c35e7ddb9e7",
-   "name": "Chlaus Määrt Adliswil",
-   "category": "community",
-   "canton": "ZH",
-   "town": "Adliswil",
-   "venue": "Adliswil",
-   "edition": "2026",
-   "event_start": "2026-11-28",
-   "event_end": "2026-11-29",
-   "date_precision": "day",
-   "volunteer_start": "2026-11-26",
-   "volunteer_end": "2026-11-30",
-   "application_deadline": null,
-   "status_at_build": "open",
-   "verified_at": "2026-11-16T12:30:00+01:00",
-   "announced_opening": null,
-   "apply_url": "https://www.benevol-jobs.ch/de/einsatz/helfende-haende-fuer-auf-abbau-chlaus-maeaert-adliswil-gesucht",
-   "registration_via": "benevol-jobs.ch (Stadt Adliswil, Freiwilligenkoordination)",
-   "roles": "Montage des chalets et de la tente (26–27 nov.), démontage (30 nov.)",
-   "commitment": "Deux heures ou la journée; repas offerts; s'annoncer à info@hgv-adliswil.ch",
-   "min_age": null,
-   "organizer": "Handwerk- und Gewerbeverein Adliswil",
-   "organizer_url": "https://www.hgv-adliswil.ch/",
-   "event_url": null,
-   "evidence_quote": "Damit unser Markt ein voller Erfolg wird, sind wir auf die Unterstützung von Freiwilligen angewiesen!",
-   "evidence_url": "https://www.benevol-jobs.ch/de/einsatz/helfende-haende-fuer-auf-abbau-chlaus-maeaert-adliswil-gesucht",
-   "page_url": "https://allezhopp.ch/fr/evenements/chlaus-maart-adliswil/",
-   "page_urls": {
-    "fr": "https://allezhopp.ch/fr/evenements/chlaus-maart-adliswil/",
-    "de": "https://allezhopp.ch/de/veranstaltungen/chlaus-maart-adliswil/",
-    "it": "https://allezhopp.ch/it/eventi/chlaus-maart-adliswil/",
-    "en": "https://allezhopp.ch/en/events/chlaus-maart-adliswil/"
    }
   },
   {

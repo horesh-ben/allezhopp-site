@@ -72,6 +72,57 @@ function renderEvent() {
   });
 }
 
+/* ---------- page of an event held in several places (EV.places): one section per place ---------- */
+let LIVE_G = null;         // event_id -> live row; null until loaded
+const RANK = { open: 0, partially_full: 1, not_open: 2, unknown: 3, closed: 4 };
+function placeStatus(p) {
+  const row = LIVE_G && LIVE_G[p.event_id];
+  const s = LIVE_G ? (row ? row.display_status : "gone") : p.status;
+  return T[lang].st[s] && s !== "finished" ? s : "unknown";
+}
+function renderGroup() {
+  const t = T[lang];
+  document.title = t.evTitle(EV.name);
+  let best = "unknown";
+  for (const p of EV.places) {
+    const st = placeStatus(p), row = LIVE_G && LIVE_G[p.event_id], box = document.getElementById(p.slug);
+    if (RANK[st] < RANK[best]) best = st;
+    if (!box) continue;
+    const badge = box.querySelector(".pl-status");
+    badge.className = `status ${st} pl-status`;
+    badge.innerHTML = `<svg><use href="#${ST_ICON[st]}"/></svg><span>${esc(t.st[st])}</span>`;
+    const verified = (row && row.last_verified_at) || p.verified_at, v = box.querySelector(".gr-verified");
+    if (v && verified) v.innerHTML = `<svg><use href="#i-check"/></svg><span>${esc(t.verified(fmtRange(verified.slice(0, 10))))}</span>`;
+    if (!LIVE_G) continue;   // the page as built is already right; only live changes need new buttons
+    const app = (row && ok(row.application_url) && row.application_url) || (ok(p.application_url) && p.application_url) || null;
+    const site = (ok(p.event_url) && p.event_url) || app;
+    box.querySelector(".ev-actions").innerHTML = (st === "open" || st === "partially_full") && app
+      ? `<a class="btn btn-primary act-apply" href="${esc(app)}" target="_blank" rel="noopener" data-canton="${esc(p.canton)}">${esc(t.apply)} ↗</a>`
+      : (site ? `<a class="btn btn-soft" href="${esc(site)}" target="_blank" rel="noopener">${esc(t.siteLink)} ↗</a>` : "")
+        + `<a class="btn btn-soft" href="${pageHref("/#alertes")}">${esc(t.notify)}</a>`;
+  }
+  const hb = $("#gr-status");
+  if (hb) { hb.className = `status ${best} pl-status`; hb.innerHTML = `<svg><use href="#${ST_ICON[best]}"/></svg><span>${esc(t.st[best])}</span>`; }
+  const c = document.querySelector(".gr-count");
+  if (c && t.grPlaces) c.textContent = t.grPlaces(+c.dataset.n, +c.dataset.k);
+  const sum = $("#gr-summary");
+  if (sum && t.grSummary) sum.textContent = t.grSummary({ name: EV.name, n: EV.places.length, org: EV.organizer });
+}
+async function loadLiveGroup() {
+  try {
+    const sel = "event_id,campaign_id,display_status,last_verified_at,application_url";
+    const ids = EV.places.map(p => p.event_id).join(",");
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/current_opportunities?select=${sel}&event_id=in.(${ids})`,
+      { headers: { apikey: SUPABASE_KEY, Accept: "application/json" } });
+    if (!res.ok) return;
+    const rows = await res.json(), byCampaign = {};
+    for (const p of EV.places) byCampaign[p.campaign_id] = p.event_id;
+    LIVE_G = {};
+    for (const r of rows) if (!LIVE_G[r.event_id] || byCampaign[r.campaign_id] === r.event_id) LIVE_G[r.event_id] = r;
+    renderGroup();
+  } catch (e) {}
+}
+
 /* Dates for the calendar file: volunteer dates when known, else event dates; only exact days. */
 function calDates() {
   const row = LIVE && !LIVE.gone ? LIVE : null;
@@ -118,7 +169,7 @@ async function loadLive() {
 
 document.addEventListener("click", e => {
   const ap = e.target.closest(".act-apply");
-  if (ap) track("Apply click", { language: lang, category: EV.category, canton: EV.canton, page: "event" });
+  if (ap) track("Apply click", { language: lang, category: EV.category, canton: ap.dataset.canton || EV.canton, page: EV.places ? "event group" : "event" });
   if (e.target.closest(".act-share")) { share(e.target.closest(".act-share")); track("Event page action", { action: "share" }); }
   if (e.target.closest(".act-cal")) { downloadIcs(); track("Event page action", { action: "calendar" }); }
   const ext = e.target.closest("[data-act]");
@@ -155,7 +206,7 @@ function renderIndex() {
 
 function onLangChange() {
   renderStatic();
-  if (EV) renderEvent(); else renderIndex();
+  if (EV && EV.places) renderGroup(); else if (EV) renderEvent(); else renderIndex();
 }
 initLang();
-if (EV) loadLive();
+if (EV) (EV.places ? loadLiveGroup() : loadLive());

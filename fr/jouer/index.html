@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EventQuest : où se déroule cet événement ? · AllezHopp</title>
+<meta name="description" content="Le jeu quotidien d'AllezHopp : cinq vrais événements suisses par jour. Devinez sur la carte où ils se déroulent, puis découvrez-les et peut-être y donner un coup de main.">
+<link rel="canonical" href="https://allezhopp.ch/fr/jouer/">
+<link rel="alternate" hreflang="fr" href="https://allezhopp.ch/fr/jouer/">
+<link rel="alternate" hreflang="de" href="https://allezhopp.ch/de/spielen/">
+<link rel="alternate" hreflang="it" href="https://allezhopp.ch/it/giocare/">
+<link rel="alternate" hreflang="en" href="https://allezhopp.ch/en/play/">
+<link rel="alternate" hreflang="x-default" href="https://allezhopp.ch/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F8FAFB">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AllezHopp">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:title" content="EventQuest : où se déroule cet événement ? · AllezHopp">
+<meta property="og:description" content="Le jeu quotidien d'AllezHopp : cinq vrais événements suisses par jour. Devinez sur la carte où ils se déroulent, puis découvrez-les et peut-être y donner un coup de main.">
+<meta property="og:url" content="https://allezhopp.ch/fr/jouer/">
+<meta property="og:image" content="https://allezhopp.ch/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=15">
+<link rel="stylesheet" href="/assets/play.css?v=1">
+<!-- Privacy-friendly analytics by Umami Cloud, EU region (no cookies). Custom events sent by the game (assets/play.js):
+     Game start, Game guess, Game complete, Game event open, Game share, Game error, Language. Properties: mode (daily, practice),
+     language, resumed, round, points and score (bands only, never where the player clicked), from, method, kind. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="38deba79-c98c-4fe7-b279-fd8a6f34aec8" data-domains="allezhopp.ch"></script>
+</head>
+<body data-title-key="plPageTitle">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sport" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3.5 12 9l3.5-5.5"/><path d="M12 12.5v5"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+    <symbol id="i-culture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11h.01"/><path d="M14 6h.01"/><path d="M18 6h.01"/><path d="M6.5 13.1h.01"/><path d="M22 5c0 9-4 12-6 12s-6-3-6-12c0-2 2-3 6-3s6 1 6 3"/><path d="M17.4 9.9c-.8.8-2 .8-2.8 0"/><path d="M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7"/><path d="M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4"/></symbol>
+    <symbol id="i-community" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.1c2.6.5 4.5 2.9 4.5 5.9"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6.5 6.5 0 0 1-5.2-2.6L3.6 15a1.6 1.6 0 0 1 2.5-2L7 14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.5L16 9.5"/></symbol>
+    <symbol id="i-half" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/fr/" aria-label="AllezHopp">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle class="f-c1" cx="19" cy="17" r="7"/>
+        <rect class="f-c1" x="12" y="27" width="14" height="30" rx="7"/>
+        <path class="s-c1" d="M23 31 31.5 13" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+        <circle class="f-c2" cx="45" cy="17" r="7"/>
+        <rect class="f-c2" x="38" y="27" width="14" height="30" rx="7"/>
+        <path class="s-c2" d="M41 31 32.5 13" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+        <path class="s-acc" d="M32 7V2M26 8l-3-3M38 8l3-3" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span class="wordmark"><span class="a">Allez</span><span class="h">Hopp</span></span>
+    </a>
+    <div class="top-actions">
+    <div class="theme-switch" id="theme-switch" role="group" aria-label="Thème d'affichage">
+      <button type="button" id="theme-auto" data-themeopt="auto" data-tlabel="themeAuto" aria-pressed="true" aria-label="Automatique (selon votre appareil)" title="Automatique (selon votre appareil)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" id="theme-light" data-themeopt="light" data-tlabel="themeLight" aria-pressed="false" aria-label="Clair" title="Clair">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
+      <button type="button" id="theme-dark" data-themeopt="dark" data-tlabel="themeDark" aria-pressed="false" aria-label="Sombre" title="Sombre">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+    <div class="lang-select">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+      <select id="lang-select" aria-label="Langue · Sprache · Lingua · Language">
+        <option value="fr" lang="fr" selected>Français</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="it" lang="it">Italiano</option>
+        <option value="en" lang="en">English</option>
+      </select>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+    </div>
+  </header>
+
+  <main class="play" id="play">
+    <!-- AllezHopp Play – EventQuest. The game is drawn by /assets/play.js; this page holds its screens. -->
+    <section id="pl-loading" class="pl-state" aria-live="polite"><p data-i18n="plLoading">Chargement du jeu…</p></section>
+    <section id="pl-error" class="pl-state" hidden>
+      <p data-i18n="plLoadError">Le jeu n'a pas pu se charger. Vérifiez votre connexion et réessayez.</p>
+      <button type="button" class="btn btn-primary" id="pl-retry" data-i18n="plRetry">Réessayer</button>
+    </section>
+
+    <section id="pl-home" class="pl-home" hidden aria-labelledby="pl-h1">
+      <div class="pl-hero">
+        <div class="pl-hero-copy">
+          <p class="eyebrow" data-i18n="plEyebrow">AllezHopp Play</p>
+          <h1 id="pl-h1" data-i18n="plTitle">EventQuest</h1>
+          <p class="pl-lead" data-i18n="plLead">Cinq vrais événements suisses chaque jour. Devinez où ils se déroulent, puis découvrez-les : il y a peut-être un coup de main à donner.</p>
+        </div>
+        <svg class="pl-badge" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><linearGradient id="pl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--c1)"/><stop offset="1" stop-color="var(--c2)"/></linearGradient></defs>
+          <rect x="6" y="6" width="108" height="108" rx="30" fill="url(#pl-g)"/>
+          <path d="M22 74c10-6 18-4 26 2s16 7 24 1 15-8 26-3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+          <path d="M30 88 46 58l10 14 8-10 16 26z" fill="#fff" fill-opacity=".28"/>
+          <path d="M60 70c-3-8-14-13-14-24a14 14 0 1 1 28 0c0 11-11 16-14 24z" fill="#fff"/>
+          <circle cx="60" cy="46" r="5.5" fill="var(--c2)"/>
+          <path d="M84 26l2.4 5 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" fill="var(--acc)"/>
+        </svg>
+      </div>
+
+      <div class="pl-cards">
+        <article class="pl-card pl-card-daily">
+          <p class="pl-card-date" id="pl-daily-date"></p>
+          <h2 id="pl-daily-title" data-i18n="plDailyFallbackTitle">Défi du jour</h2>
+          <p class="pl-daily-tiles" id="pl-daily-tiles" hidden></p>
+          <p class="pl-card-text" id="pl-daily-text" hidden></p>
+          <button type="button" class="btn btn-primary" id="pl-daily-btn" data-i18n="plPlayDaily">Jouer le défi du jour</button>
+        </article>
+        <article class="pl-card">
+          <h2 data-i18n="plPracticeTitle">Entraînement libre</h2>
+          <p class="pl-card-text" data-i18n="plPracticeText">Autant de parties que vous voulez, avec des événements tirés au hasard. Elles ne comptent pas pour le défi du jour.</p>
+          <button type="button" class="btn btn-soft" id="pl-practice-btn" data-i18n="plPlayPractice">Faire une partie d'entraînement</button>
+        </article>
+      </div>
+
+      <div class="pl-info">
+        <section class="pl-how" aria-labelledby="pl-how-h">
+          <h2 id="pl-how-h" data-i18n="plHowTitle">Comment jouer</h2>
+          <ol>
+            <li data-i18n="plHow1">Lisez l'indice : le nom de l'événement, sa catégorie, sa période et ce que font les bénévoles.</li>
+            <li data-i18n="plHow2">Placez votre épingle sur la commune où il se déroule, puis validez. Vous pouvez zoomer et déplacer l'épingle avant de valider.</li>
+            <li data-i18n="plHow3">Plus vous êtes près, plus vous gagnez de points : jusqu'à 5 000 par manche, 25 000 par partie.</li>
+          </ol>
+        </section>
+        <section class="pl-stats" aria-labelledby="pl-stats-h">
+          <h2 id="pl-stats-h" data-i18n="plStatsTitle">Vos statistiques</h2>
+          <dl>
+            <div><dt data-i18n="plStatPlayed">Défis joués</dt><dd id="pl-stat-played">0</dd></div>
+            <div><dt data-i18n="plStatBest">Meilleur score</dt><dd id="pl-stat-best">0</dd></div>
+            <div><dt data-i18n="plStatStreak">Jours de suite</dt><dd id="pl-stat-streak">0</dd></div>
+            <div><dt data-i18n="plStatPractice">Entraînements</dt><dd id="pl-stat-practice">0</dd></div>
+          </dl>
+          <p class="fine"><span data-i18n="plStatsNote">Enregistrées uniquement dans ce navigateur, nulle part ailleurs.</span>
+            <button type="button" class="pl-link" id="pl-reset" hidden data-i18n="plReset">Effacer mon historique</button></p>
+        </section>
+      </div>
+    </section>
+
+    <section id="pl-game" class="pl-game" hidden aria-label="EventQuest">
+      <div class="pl-bar">
+        <span class="pl-mode" id="pl-mode"></span>
+        <span class="pl-round" id="pl-round"></span>
+        <span class="pl-progress" id="pl-progress" aria-hidden="true"></span>
+        <span class="pl-score"><span data-i18n="plScore">Score</span> <strong id="pl-score">0</strong></span>
+        <button type="button" class="pl-link pl-quit" id="pl-quit" data-i18n="plQuit">Quitter</button>
+      </div>
+      <div class="pl-stage">
+        <div class="pl-panel" id="pl-panel" aria-live="polite"></div>
+        <div class="pl-mapcol">
+          <div class="pl-map guessing" id="pl-map" tabindex="0" role="application" data-i18n-aria="plMapLabel" aria-label="Carte de la Suisse. Touchez ou cliquez pour placer votre épingle. Au clavier : flèches pour déplacer l'épingle (Maj pour aller plus loin), + et − pour zoomer, Entrée pour valider.">
+            <div class="pl-zoom">
+              <button type="button" id="pl-zoom-in" data-i18n-aria="plZoomIn" aria-label="Zoomer"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+              <button type="button" id="pl-zoom-out" data-i18n-aria="plZoomOut" aria-label="Dézoomer"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <button type="button" id="pl-zoom-reset" data-i18n-aria="plZoomReset" aria-label="Voir toute la Suisse"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+            </div>
+            <p class="pl-credit" data-i18n="plMapCredit">Carte : Natural Earth (domaine public)</p>
+          </div>
+          <p class="sr-only" id="pl-live" aria-live="polite"></p>
+          <div class="pl-actions">
+            <button type="button" class="btn btn-primary" id="pl-confirm" disabled data-i18n="plTapMap">Touchez la carte pour placer votre épingle</button>
+            <button type="button" class="btn btn-primary" id="pl-next" hidden data-i18n="plNext">Manche suivante</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pl-done" class="pl-done" hidden aria-labelledby="pl-done-title">
+      <p class="eyebrow" id="pl-done-mode"></p>
+      <h1 id="pl-done-title" tabindex="-1" data-i18n="plDoneTitle">Partie terminée !</h1>
+      <p class="pl-total"><span class="pl-total-label" data-i18n="plTotal">Score total</span>
+        <span class="pl-total-n"><strong id="pl-done-total">0</strong> / <span id="pl-done-max">25 000</span></span></p>
+      <p class="pl-done-tiles" id="pl-done-tiles" role="img"></p>
+      <div class="pl-done-actions">
+        <button type="button" class="btn btn-primary" id="pl-share"><svg aria-hidden="true"><use href="#i-share"/></svg><span data-i18n="plShare">Partager mon score</span></button>
+        <button type="button" class="btn btn-soft" id="pl-again" data-i18n="plAgain">Nouvelle partie d'entraînement</button>
+      </div>
+      <p class="form-msg" id="pl-share-msg" role="status" hidden></p>
+      <p class="pl-tomorrow" id="pl-tomorrow" data-i18n="plTomorrow" hidden>Prochain défi demain dès minuit.</p>
+      <h2 class="pl-discovered" data-i18n="plDiscovered">Les 5 événements que vous avez découverts</h2>
+      <ol class="pl-done-list" id="pl-done-list"></ol>
+      <p class="pl-done-more"><a href="/fr/" data-i18n="plAllEvents">Voir tous les événements</a> · <button type="button" class="pl-link" id="pl-home-btn" data-i18n="plEyebrow">AllezHopp Play</button></p>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="footer">AllezHopp · Fait en Suisse · 2026</span>
+    <span data-i18n="footer2">Les inscriptions se font toujours sur le site de l'organisateur.</span>
+    <span class="foot-links"><a href="/fr/a-propos/" data-i18n="abLink">À propos</a> · <a href="/fr/confidentialite/" data-i18n="pvLink">Confidentialité</a> · <a href="mailto:hello@allezhopp.ch">hello@allezhopp.ch</a></span>
+  </footer>
+</div>
+
+<script src="/assets/i18n.js?v=21"></script>
+<script src="/assets/i18n-play.js?v=1"></script>
+<script src="/assets/paths.js?v=2"></script>
+<script src="/assets/place-names.js?v=1"></script>
+<script src="/assets/common.js?v=11"></script>
+<script src="/assets/play-core.js?v=1"></script>
+<script src="/assets/play.js?v=1"></script>
+</body>
+</html>

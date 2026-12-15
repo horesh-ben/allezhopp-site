@@ -64,6 +64,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
     nav = document.createElement("nav");
     nav.className = "nav"; nav.id = "site-nav"; nav.dataset.i18nAria = "navLabel"; nav.setAttribute("aria-label", "Navigation");
     nav.innerHTML = `<a href="${pageHref("/")}" data-nav="home" data-i18n="navEvents">Événements</a>`
+      + `<a href="${pageHref("/jouer/")}" data-nav="play" data-i18n="navPlay">Jouer</a>`
       + `<a href="${pageHref("/a-propos/")}" data-nav="about" data-i18n="abLink">À propos</a>`
       + `<a href="${pageHref("/proposer/")}" data-nav="organizers" data-i18n="navOrg">Organisateurs</a>`;
     top.querySelector(".brand").after(nav);
@@ -76,10 +77,17 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
     btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>';
     top.appendChild(btn);
   }
-  /* Current section: event pages belong to "Events", the suggestion page to "Organizers". */
+  /* Current section: event pages belong to "Events", the suggestion page to "Organizers", the games to "Play".
+     Pages whose navigation is written in their HTML (home) and lacks the Play link get it here. */
+  if (!nav.querySelector('[data-nav="play"]')) {
+    const about = nav.querySelector('[data-nav="about"]');
+    const a = document.createElement("a");
+    a.href = pageHref("/jouer/"); a.dataset.nav = "play"; a.dataset.i18n = "navPlay"; a.textContent = (window.T && T[document.documentElement.lang] && T[document.documentElement.lang].navPlay) || "Jouer";
+    nav.insertBefore(a, about);
+  }
   const path = location.pathname;
   const sec = typeof pathSection === "function" ? pathSection(path) : null;
-  const here = sec === "home" || sec === "events" ? "home" : sec === "about" ? "about" : sec === "suggest" ? "organizers" : "";
+  const here = sec === "home" || sec === "events" ? "home" : sec === "about" ? "about" : sec === "suggest" ? "organizers" : sec === "play" ? "play" : "";
   nav.querySelectorAll("a").forEach(a => {
     const on = a.dataset.nav === here;
     a.classList.toggle("is-current", on);

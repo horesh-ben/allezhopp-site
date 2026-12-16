@@ -237,9 +237,20 @@
     }
     return masked ? maskTown(ev, s) : s;
   }
+  /* The category's colour and icon, with the precise kind of event when known (trail running, Swiss wrestling…). */
   function catChip(ev) {
-    return `<span class="cat ${esc(ev.category)}"><span class="ic"><svg aria-hidden="true"><use href="#${CAT_ICON[ev.category] || "i-star"}"/></svg></span>`
-      + `<span class="cat-t">${esc(t()[CAT_KEY[ev.category]] || ev.category)}</span></span>`;
+    const cat = t()[CAT_KEY[ev.category]] || ev.category, type = ev.type && (ev.type[lang] || ev.type.fr);
+    return `<span class="cat ${esc(ev.category)}"${type ? ` title="${esc(cat)}"` : ""}><span class="ic"><svg aria-hidden="true"><use href="#${CAT_ICON[ev.category] || "i-star"}"/></svg></span>`
+      + `<span class="cat-t">${esc(type || cat)}</span></span>`;
+  }
+  /* The event's photo as a clue: photos only (a logo often spells out the town), the credit's town hidden too.
+     On phones it is a small picture beside the name; a tap shows it full width. */
+  function cluePhoto(ev) {
+    if (!ev.image || !ev.image.url || ev.image.fit === "contain" || ev.image.clue === false) return "";
+    const tt = t(), credit = ev.image.credit ? maskTown(ev, ev.image.credit) : "";
+    return `<figure class="pl-img pl-clue-img"><button type="button" class="pl-clue-zoom" aria-expanded="false" aria-label="${esc(tt.plPhotoZoom)}">`
+      + `<img src="${esc(ev.image.url)}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></button>`
+      + (credit ? `<figcaption>${esc(tt.plPhoto + tt.plSep + credit)}</figcaption>` : "") + "</figure>";
   }
 
   function renderGuess() {
@@ -251,6 +262,7 @@
     if (roles) facts.push(`<div><dt>${esc(tt.plVolunteers)}</dt><dd>${esc(roles)}</dd></div>`);
     $id("pl-panel").innerHTML = `
       <div class="pl-clue">
+        ${cluePhoto(ev)}
         <div class="pl-chips">${catChip(ev)}${m ? `<span class="pl-when"><svg aria-hidden="true"><use href="#i-cal"/></svg><span class="sr-only">${esc(tt.plWhen + tt.plSep)}</span>${esc(m)}</span>` : ""}</div>
         <h2 class="pl-ev-name" id="pl-ev-name" tabindex="-1">${esc(ev.name)}</h2>
         <p class="pl-about">${esc(aboutText(ev, true))}</p>
@@ -258,6 +270,12 @@
         <p class="pl-q">${esc(tt.plQuestion)}</p>
         <p class="pl-q-hint">${esc(tt.plHowNote)}</p>
       </div>`;
+    const zoom = $id("pl-panel").querySelector(".pl-clue-zoom");
+    if (zoom) zoom.addEventListener("click", () => {
+      const fig = zoom.closest("figure"), big = !fig.classList.contains("is-big");
+      fig.classList.toggle("is-big", big);
+      zoom.setAttribute("aria-expanded", String(big));
+    });
     $id("pl-confirm").hidden = false;
     $id("pl-next").hidden = true;
     $id("pl-game").classList.remove("is-reveal");

@@ -24,6 +24,12 @@
 .pl-hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 0 28px; }
 .pl-hero h1 { font-size: clamp(40px, 7vw, 64px); font-weight: 800; margin: 6px 0 12px; }
 .pl-lead { font-size: clamp(17px, 2vw, 19px); color: var(--muted); max-width: 34em; }
+.pl-hero-copy { min-width: 0; }
+@media (max-width: 420px) {   /* small phones: the badge must not push the page sideways */
+  .pl-hero { gap: 12px; }
+  .pl-hero h1 { font-size: 36px; }
+  .pl-badge { width: 64px !important; }
+}
 .pl-badge { width: clamp(84px, 14vw, 128px); height: auto; flex: none; filter: drop-shadow(0 18px 26px color-mix(in srgb, var(--c2) 30%, transparent)); transform: rotate(-4deg); }
 .pl-cards { display: grid; gap: 16px; }
 @media (min-width: 760px) { .pl-cards { grid-template-columns: 1.25fr 1fr; } }
@@ -58,7 +64,7 @@
 .pl-progress span.now { box-shadow: inset 0 0 0 2px var(--c2); }
 .pl-score { margin-left: auto; color: var(--muted); }
 .pl-score strong { color: var(--ink); font-size: 18px; font-variant-numeric: tabular-nums; }
-.pl-quit { font-size: 14.5px; }
+.pl-quit { font-size: 14.5px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; margin: -10px -4px; }   /* 44 px touch target */
 
 .pl-stage { display: grid; gap: 14px; }
 @media (min-width: 900px) {
@@ -78,7 +84,7 @@
   .pl-clue { padding: 16px 18px; }
   .pl-ev-name { margin: 8px 0 10px; }
   .pl-facts { gap: 6px; margin-bottom: 10px; }
-  .pl-facts dt { font-size: 11px; }
+  .pl-facts dt { font-size: 12px; }
   .pl-facts dd { margin: 0; font-size: 15px; line-height: 1.4; }
   .pl-q { font-size: 17px; padding-top: 10px; }
   .pl-q-hint { display: none; }
@@ -94,12 +100,12 @@
 .pl-img { margin: 0; border-radius: 14px; overflow: hidden; background: color-mix(in srgb, var(--ink) 5%, var(--surface)); position: relative; }
 .pl-img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .pl-img.contain img { object-fit: contain; padding: 10px; box-sizing: border-box; }
-.pl-img figcaption { position: absolute; right: 8px; bottom: 8px; font-size: 11.5px; color: #fff; background: rgba(12, 27, 39, .62); padding: 2px 8px; border-radius: 999px; }
+.pl-img figcaption { position: absolute; right: 8px; bottom: 8px; font-size: 12px; color: #fff; background: rgba(12, 27, 39, .62); padding: 2px 8px; border-radius: 999px; }
 .pl-ev-body { display: grid; gap: 8px; justify-items: start; }
 .pl-ev-title { font-size: 22px; font-weight: 800; }
 .pl-ev-line { display: flex; gap: 8px; align-items: flex-start; font-size: 15.5px; }
 .pl-ev-line svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--c1-text); }
-.pl-explore { margin-top: 6px; padding: 11px 18px; font-size: 15px; }
+.pl-explore { margin-top: 6px; padding: 12px 18px; min-height: 44px; font-size: 15px; }
 .pl-explore svg { width: 16px; height: 16px; }
 @media (max-width: 899px) {
   .pl-result { padding: 16px 18px; }
@@ -192,6 +198,7 @@
 .pl-dl-pts { display: grid; justify-items: end; font-variant-numeric: tabular-nums; }
 .pl-dl-pts span { font-size: 13px; color: var(--muted); }
 .pl-done-more { margin-top: 22px; color: var(--muted); }
+.pl-done-more a, .pl-done-more .pl-link { display: inline-flex; align-items: center; min-height: 44px; }   /* 44 px touch target */
 @media (max-width: 599px) { .pl-done-actions .btn { width: 100%; } }
 
 @media (prefers-reduced-motion: reduce) { .drop .pm-pop, .pm-line.draw { animation: none; } }
@@ -210,6 +217,22 @@
 @keyframes pl-confetti { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), 70vh) rotate(var(--rot)); opacity: 0; } }
 @media (max-width: 599px) { .pl-about { font-size: 15px; margin: -2px 0 10px; } }
 @media (prefers-reduced-motion: reduce) { .pl-feedback .pl-emoji, .pl-done h1 .pl-emoji { animation: none; } }
+/* The event's photo in the clue: full width beside the map (desktop), a small picture beside the name on phones and
+   tablets, where the map sits below the clue and must stay in view; a tap shows it full width. */
+.pl-clue-img { margin: 0 0 14px; }
+.pl-clue-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: inherit; }
+.pl-clue-zoom:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (min-width: 900px) { .pl-clue-zoom { cursor: default; } }
+@media (max-width: 899px) {
+  .pl-clue-img { float: right; width: 92px; margin: 0 0 8px 12px; border-radius: 12px; }
+  .pl-clue-img img { aspect-ratio: 1; }
+  .pl-clue-img figcaption { display: none; }
+  .pl-clue-img.is-big { float: none; width: auto; margin: 0 0 12px; }
+  .pl-clue-img.is-big img { aspect-ratio: 16 / 9; }
+  .pl-clue-img.is-big figcaption { display: block; }
+  .pl-clue-img.is-big .pl-clue-zoom { cursor: zoom-out; }
+  .pl-clue::after { content: ""; display: block; clear: both; }
+}
 .pl-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .pl-when { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--muted); }
 .pl-when svg { width: 16px; height: 16px; }
@@ -218,5 +241,17 @@
   .pl-clue .pl-q { display: none; }
   .pl-clue .pl-facts { margin-bottom: 0; }
   .pl-clue { padding: 16px; }
+}
+@media (max-width: 599px) and (max-height: 760px) {   /* short phones: keep part of the map in view under the clue */
+  .pl-clue .pl-ev-name { font-size: 20px; margin: 6px 0 8px; }
+  .pl-clue .pl-about { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .pl-clue .pl-facts dd { -webkit-line-clamp: 1; }
+  .pl-clue-img { width: 80px; }
+}
+@media (max-width: 599px) and (max-height: 620px) {   /* very short phones (320 × 568): name, type and description only */
+  .pl-clue .pl-ev-name { font-size: 18px; }
+  .pl-clue .pl-about { -webkit-line-clamp: 2; margin-bottom: 0; }
+  .pl-clue .pl-facts { display: none; }
+  .pl-clue-img { width: 64px; }
 }
 @media (max-width: 420px) { .pl-bar .pl-score > span { display: none; } .pl-bar { gap: 6px 8px; } .pl-mode { font-size: 13px; } }

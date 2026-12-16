@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=15">
-<link rel="stylesheet" href="/assets/play.css?v=1">
+<link rel="stylesheet" href="/assets/play.css?v=2">
 <!-- Privacy-friendly analytics by Umami Cloud, EU region (no cookies). Custom events sent by the game (assets/play.js):
      Game start, Game guess, Game complete, Game event open, Game share, Game error, Language. Properties: mode (daily, practice),
      language, resumed, round, points and score (bands only, never where the player clicked), from, method, kind. -->
@@ -147,7 +147,7 @@
         <section class="pl-how" aria-labelledby="pl-how-h">
           <h2 id="pl-how-h" data-i18n="plHowTitle">So wird gespielt</h2>
           <ol>
-            <li data-i18n="plHow1">Lesen Sie den Hinweis: Name des Anlasses, Kategorie, Zeitraum und was die Freiwilligen dort tun.</li>
+            <li data-i18n="plHow1">Lesen Sie den Hinweis: Name des Anlasses, worum es geht, Zeitraum und was die Freiwilligen dort tun.</li>
             <li data-i18n="plHow2">Setzen Sie Ihre Stecknadel auf die Gemeinde, in der er stattfindet, und bestätigen Sie. Vorher können Sie zoomen und die Nadel verschieben.</li>
             <li data-i18n="plHow3">Je näher Sie liegen, desto mehr Punkte: bis zu 5000 pro Runde, 25 000 pro Spiel.</li>
           </ol>
@@ -196,17 +196,18 @@
 
     <section id="pl-done" class="pl-done" hidden aria-labelledby="pl-done-title">
       <p class="eyebrow" id="pl-done-mode"></p>
-      <h1 id="pl-done-title" tabindex="-1" data-i18n="plDoneTitle">Spiel beendet!</h1>
+      <h1 id="pl-done-title" tabindex="-1"><span id="pl-done-title-t" data-i18n="plDoneTitle">Bravo!</span> <span class="pl-emoji" id="pl-done-emoji" aria-hidden="true"></span></h1>
       <p class="pl-total"><span class="pl-total-label" data-i18n="plTotal">Gesamtpunktzahl</span>
         <span class="pl-total-n"><strong id="pl-done-total">0</strong> / <span id="pl-done-max">25 000</span></span></p>
       <p class="pl-done-tiles" id="pl-done-tiles" role="img"></p>
+      <p class="pl-done-lead" data-i18n="plDoneLead">Fünf Anlässe mehr auf Ihrer Karte. Wie wärs, dort mit anzupacken?</p>
       <div class="pl-done-actions">
         <button type="button" class="btn btn-primary" id="pl-share"><svg aria-hidden="true"><use href="#i-share"/></svg><span data-i18n="plShare">Ergebnis teilen</span></button>
         <button type="button" class="btn btn-soft" id="pl-again" data-i18n="plAgain">Neue Übungsrunde</button>
       </div>
       <p class="form-msg" id="pl-share-msg" role="status" hidden></p>
       <p class="pl-tomorrow" id="pl-tomorrow" data-i18n="plTomorrow" hidden>Nächstes Rätsel morgen ab Mitternacht.</p>
-      <h2 class="pl-discovered" data-i18n="plDiscovered">Die 5 Anlässe, die Sie entdeckt haben</h2>
+      <h2 class="pl-discovered" data-i18n="plDiscovered">Ihr Entdeckungsheft</h2>
       <ol class="pl-done-list" id="pl-done-list"></ol>
       <p class="pl-done-more"><a href="/de/" data-i18n="plAllEvents">Alle Anlässe ansehen</a> · <button type="button" class="pl-link" id="pl-home-btn" data-i18n="plEyebrow">AllezHopp Play</button></p>
     </section>
@@ -220,11 +221,11 @@
 </div>
 
 <script src="/assets/i18n.js?v=21"></script>
-<script src="/assets/i18n-play.js?v=1"></script>
+<script src="/assets/i18n-play.js?v=2"></script>
 <script src="/assets/paths.js?v=2"></script>
 <script src="/assets/place-names.js?v=1"></script>
 <script src="/assets/common.js?v=11"></script>
 <script src="/assets/play-core.js?v=1"></script>
-<script src="/assets/play.js?v=1"></script>
+<script src="/assets/play.js?v=2"></script>
 </body>
 </html>

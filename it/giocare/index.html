@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=15">
-<link rel="stylesheet" href="/assets/play.css?v=1">
+<link rel="stylesheet" href="/assets/play.css?v=2">
 <!-- Privacy-friendly analytics by Umami Cloud, EU region (no cookies). Custom events sent by the game (assets/play.js):
      Game start, Game guess, Game complete, Game event open, Game share, Game error, Language. Properties: mode (daily, practice),
      language, resumed, round, points and score (bands only, never where the player clicked), from, method, kind. -->
@@ -147,7 +147,7 @@
         <section class="pl-how" aria-labelledby="pl-how-h">
           <h2 id="pl-how-h" data-i18n="plHowTitle">Come si gioca</h2>
           <ol>
-            <li data-i18n="plHow1">Leggi l'indizio: il nome dell'evento, la categoria, il periodo e che cosa fanno i volontari.</li>
+            <li data-i18n="plHow1">Leggi l'indizio: il nome dell'evento, di che cosa si tratta, il periodo e che cosa fanno i volontari.</li>
             <li data-i18n="plHow2">Metti la puntina sul comune in cui si svolge, poi conferma. Prima puoi ingrandire e spostare la puntina.</li>
             <li data-i18n="plHow3">Più sei vicino, più punti guadagni: fino a 5000 per round, 25 000 per partita.</li>
           </ol>
@@ -196,17 +196,18 @@
 
     <section id="pl-done" class="pl-done" hidden aria-labelledby="pl-done-title">
       <p class="eyebrow" id="pl-done-mode"></p>
-      <h1 id="pl-done-title" tabindex="-1" data-i18n="plDoneTitle">Partita finita!</h1>
+      <h1 id="pl-done-title" tabindex="-1"><span id="pl-done-title-t" data-i18n="plDoneTitle">Bravo!</span> <span class="pl-emoji" id="pl-done-emoji" aria-hidden="true"></span></h1>
       <p class="pl-total"><span class="pl-total-label" data-i18n="plTotal">Punteggio totale</span>
         <span class="pl-total-n"><strong id="pl-done-total">0</strong> / <span id="pl-done-max">25 000</span></span></p>
       <p class="pl-done-tiles" id="pl-done-tiles" role="img"></p>
+      <p class="pl-done-lead" data-i18n="plDoneLead">Cinque eventi in più sulla tua mappa. E se andassi a dare una mano?</p>
       <div class="pl-done-actions">
         <button type="button" class="btn btn-primary" id="pl-share"><svg aria-hidden="true"><use href="#i-share"/></svg><span data-i18n="plShare">Condividi il mio punteggio</span></button>
         <button type="button" class="btn btn-soft" id="pl-again" data-i18n="plAgain">Nuova partita di allenamento</button>
       </div>
       <p class="form-msg" id="pl-share-msg" role="status" hidden></p>
       <p class="pl-tomorrow" id="pl-tomorrow" data-i18n="plTomorrow" hidden>Prossima sfida domani da mezzanotte.</p>
-      <h2 class="pl-discovered" data-i18n="plDiscovered">I 5 eventi che hai scoperto</h2>
+      <h2 class="pl-discovered" data-i18n="plDiscovered">Il tuo taccuino delle scoperte</h2>
       <ol class="pl-done-list" id="pl-done-list"></ol>
       <p class="pl-done-more"><a href="/it/" data-i18n="plAllEvents">Vedi tutti gli eventi</a> · <button type="button" class="pl-link" id="pl-home-btn" data-i18n="plEyebrow">AllezHopp Play</button></p>
     </section>
@@ -220,11 +221,11 @@
 </div>
 
 <script src="/assets/i18n.js?v=21"></script>
-<script src="/assets/i18n-play.js?v=1"></script>
+<script src="/assets/i18n-play.js?v=2"></script>
 <script src="/assets/paths.js?v=2"></script>
 <script src="/assets/place-names.js?v=1"></script>
 <script src="/assets/common.js?v=11"></script>
 <script src="/assets/play-core.js?v=1"></script>
-<script src="/assets/play.js?v=1"></script>
+<script src="/assets/play.js?v=2"></script>
 </body>
 </html>

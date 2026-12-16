@@ -211,15 +211,31 @@
     const s = (!ev.end || ev.end === ev.start) ? f.format(a) : f.formatRange(a, b);
     return ev.prec === "approximate" && T[lang].approx ? T[lang].approx + " " + s : s;
   }
-  /* The volunteer roles as a clue, without the town's name. */
-  function rolesClue(ev) {
-    const r = ev.roles && (ev.roles[lang] || ev.roles.fr);
-    if (!r) return null;
-    let s = r.replace(/\s*\n+\s*/g, ", ");
+  /* A clue must not give the answer away: the town's names (in every language) become "…". */
+  function maskTown(ev, s) {
     const names = new Set([ev.town, locName(ev.town), ...((typeof PLACE_NAMES !== "undefined" && PLACE_NAMES[ev.town]) ? Object.values(PLACE_NAMES[ev.town]) : []),
       ...String(ev.town).split(/[\/]/)].filter(n => n && n.length >= 3));
     for (const n of names) s = s.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), "…");
+    return s;
+  }
+  /* The volunteer roles as a clue. */
+  function rolesClue(ev) {
+    const r = ev.roles && (ev.roles[lang] || ev.roles.fr);
+    if (!r) return null;
+    const s = maskTown(ev, r.replace(/\s*\n+\s*/g, ", "));
     return s.length > 160 ? s.slice(0, 159).replace(/[\s,;:]+\S*$/, "") + "…" : s;
+  }
+  /* What the event is: its written description (data/game_about.json), else a sentence from its category, frequency and
+     organizer (left out when it only repeats the event's name). */
+  const simple = x => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  function aboutText(ev, masked) {
+    let s = ev.about && (ev.about[lang] || ev.about.fr);
+    if (!s) {
+      const org = simple(ev.org), name = simple(ev.name);
+      const showOrg = org && !name.includes(org) && !org.includes(name) && org.slice(0, 12) !== name.slice(0, 12);
+      s = t().plBuilt(ev.category, ev.rec, showOrg ? ev.org : null);
+    }
+    return masked ? maskTown(ev, s) : s;
   }
   function catChip(ev) {
     return `<span class="cat ${esc(ev.category)}"><span class="ic"><svg aria-hidden="true"><use href="#${CAT_ICON[ev.category] || "i-star"}"/></svg></span>`
@@ -231,13 +247,13 @@
     renderBar();
     const facts = [];
     const m = monthText(ev);
-    if (m) facts.push(`<div><dt>${esc(tt.plWhen)}</dt><dd>${esc(m)}</dd></div>`);
     const roles = rolesClue(ev);
     if (roles) facts.push(`<div><dt>${esc(tt.plVolunteers)}</dt><dd>${esc(roles)}</dd></div>`);
     $id("pl-panel").innerHTML = `
       <div class="pl-clue">
-        ${catChip(ev)}
+        <div class="pl-chips">${catChip(ev)}${m ? `<span class="pl-when"><svg aria-hidden="true"><use href="#i-cal"/></svg><span class="sr-only">${esc(tt.plWhen + tt.plSep)}</span>${esc(m)}</span>` : ""}</div>
         <h2 class="pl-ev-name" id="pl-ev-name" tabindex="-1">${esc(ev.name)}</h2>
+        <p class="pl-about">${esc(aboutText(ev, true))}</p>
         ${facts.length ? `<dl class="pl-facts">${facts.join("")}</dl>` : ""}
         <p class="pl-q">${esc(tt.plQuestion)}</p>
         <p class="pl-q-hint">${esc(tt.plHowNote)}</p>
@@ -282,7 +298,7 @@
         + (ev.image.credit ? `<figcaption>${esc(tt.plPhoto + tt.plSep + ev.image.credit)}</figcaption>` : "") + "</figure>" : "";
     $id("pl-panel").innerHTML = `
       <div class="pl-result">
-        <p class="pl-feedback" id="pl-feedback" tabindex="-1">${esc(tt.plFeedback(r.pts))}</p>
+        <p class="pl-feedback" id="pl-feedback" tabindex="-1">${esc(tt.plFeedback(r.pts))} <span class="pl-emoji" aria-hidden="true">${roundEmoji(r.pts)}</span></p>
         <p class="pl-pts"><span class="pl-tile" aria-hidden="true">${P.tile(r.pts)}</span><strong id="pl-pts-n">${nf(animate && !REDUCED ? 0 : r.pts)}</strong> ${esc(tt.plPoints)}</p>
         <p class="pl-away">${esc(tt.plAway(kmf(r.km)))}</p>
         <article class="pl-ev">
@@ -290,7 +306,8 @@
           <div class="pl-ev-body">
             ${catChip(ev)}
             <h2 class="pl-ev-title">${esc(ev.name)}</h2>
-            <p class="pl-ev-line"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>${esc(locName(ev.town))} · ${esc(cantonName(ev.canton))}</span></p>
+            <p class="pl-about">${esc(aboutText(ev, false))}</p>
+            <p class="pl-ev-line"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>${ev.venue ? esc(ev.venue) + ", " : ""}${esc(locName(ev.town))} · ${esc(cantonName(ev.canton))}</span></p>
             <p class="pl-ev-line"><svg aria-hidden="true"><use href="#i-cal"/></svg><span>${esc(tt.plNextEdition + tt.plSep + datesText(ev))}</span></p>
             <a class="btn btn-soft pl-explore" href="${esc(eventHref(ev.slug))}" target="_blank" rel="noopener" data-round="${i + 1}">${esc(tt.plExplore)} <svg aria-hidden="true"><use href="#i-out"/></svg></a>
           </div>
@@ -304,7 +321,31 @@
     next.textContent = i + 1 >= P.ROUNDS ? tt.plFinish : tt.plNext;
     map.reveal({ lat: r.lat, lon: r.lon }, ev, animate);
     if (animate && !REDUCED) countUp($id("pl-pts-n"), r.pts, 900);
+    if (animate && r.pts >= 4000) confetti(r.pts >= 4500 ? 36 : 22);
     $id("pl-feedback").focus({ preventScroll: true });
+  }
+  const roundEmoji = p => p >= 4500 ? "🎯" : p >= 3500 ? "🔥" : p >= 2000 ? "👏" : p >= 800 ? "🙂" : "🧭";
+  const doneEmoji = s => s >= 20000 ? "🏆" : s >= 15000 ? "🎉" : s >= 10000 ? "🌟" : s >= 5000 ? "🧭" : "🎒";
+  /* A short burst of confetti for a great round or game (none when the system asks for less motion). */
+  function confetti(n) {
+    if (REDUCED) return;
+    const box = document.createElement("div");
+    box.className = "pl-confetti";
+    box.setAttribute("aria-hidden", "true");
+    const colors = ["#5BB8F5", "#4FD1A5", "#FFC857", "#FF8A5B", "#B38CFF", "#FF6FA1"];
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement("i");
+      c.style.left = (5 + Math.random() * 90) + "%";
+      c.style.background = colors[i % colors.length];
+      c.style.setProperty("--dx", ((Math.random() - .5) * 160).toFixed(0) + "px");
+      c.style.setProperty("--rot", ((Math.random() - .5) * 1080).toFixed(0) + "deg");
+      c.style.animationDelay = (Math.random() * 180).toFixed(0) + "ms";
+      c.style.animationDuration = (1100 + Math.random() * 700).toFixed(0) + "ms";
+      if (i % 3 === 0) c.style.borderRadius = "50%";
+      box.appendChild(c);
+    }
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 2200);
   }
   function countUp(el, to, ms) {
     const t0 = performance.now();
@@ -333,6 +374,7 @@
     save();
     track("Game complete", { mode: G.mode, score: P.totalBand(total) });
     renderDone(G);
+    if (total >= 15000) confetti(60);
   }
 
   function renderDone(g) {
@@ -340,6 +382,8 @@
     const tt = t(), total = g.rounds.reduce((s, r) => s + r.pts, 0);
     show("done");
     $id("pl-done-mode").textContent = g.mode === "daily" ? tt.plDailyTitle(g.number) : tt.plModePractice;
+    $id("pl-done-title-t").textContent = tt.plDoneTitleFor(total);
+    $id("pl-done-emoji").textContent = doneEmoji(total);
     $id("pl-done-total").textContent = nf(total);
     $id("pl-done-max").textContent = nf(25000);
     $id("pl-done-tiles").textContent = g.rounds.map(r => P.tile(r.pts)).join(" ");
@@ -348,6 +392,7 @@
       const r = g.rounds[i];
       return `<li><span class="pl-tile" aria-hidden="true">${P.tile(r.pts)}</span>
         <span class="pl-dl-main"><a href="${esc(eventHref(ev.slug))}" target="_blank" rel="noopener" data-round="${i + 1}">${esc(ev.name)}</a>
+        <span class="pl-dl-about">${esc(aboutText(ev, false))}</span>
         <span class="pl-dl-sub">${esc(locName(ev.town))} · ${esc(cantonName(ev.canton))} · ${esc(datesText(ev))}</span></span>
         <span class="pl-dl-pts"><strong>${nf(r.pts)}</strong><span>${esc(kmf(r.km))} km</span></span></li>`;
     }).join("");

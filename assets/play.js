@@ -29,7 +29,7 @@
   const kmf = km => new Intl.NumberFormat(LOCALE[lang], { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(km);
   const locName = n => (typeof PLACE_NAMES !== "undefined" && PLACE_NAMES[n] && PLACE_NAMES[n][lang]) || n;
   const cantonName = c => (t().cantons && t().cantons[c]) || c;
-  const shareUrl = () => "https://allezhopp.ch" + pageHref("/jouer/");
+  const shareUrl = () => "https://allezhopp.ch" + location.pathname.replace(/index\.html$/, "");   // this page, in its own language
   const eventHref = slug => pageHref(`/evenements/${slug}/`);
 
   /* ------------------------------------------------------------ saved progress */

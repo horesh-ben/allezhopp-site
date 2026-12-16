@@ -8,7 +8,8 @@ const PATHS = {
   "events":  { "fr": "evenements",      "de": "veranstaltungen", "it": "eventi",    "en": "events" },
   "about":   { "fr": "a-propos",        "de": "ueber-uns",       "it": "chi-siamo", "en": "about" },
   "suggest": { "fr": "proposer",        "de": "vorschlagen",     "it": "proponi",   "en": "suggest" },
-  "privacy": { "fr": "confidentialite", "de": "datenschutz",     "it": "privacy",   "en": "privacy" }
+  "privacy": { "fr": "confidentialite", "de": "datenschutz",     "it": "privacy",   "en": "privacy" },
+  "play":    { "fr": "jouer",           "de": "spielen",         "it": "giocare",   "en": "play" }
 };
 const PAGE_LANGS = ["fr", "de", "it", "en"];
 

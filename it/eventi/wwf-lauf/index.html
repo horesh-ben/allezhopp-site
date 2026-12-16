@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=14">
+<link rel="stylesheet" href="/assets/site.css?v=16">
 <!-- Privacy-friendly analytics by Umami Cloud, EU region (no cookies). Custom events on this page: Language, Apply click, Event page action. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="38deba79-c98c-4fe7-b279-fd8a6f34aec8" data-domains="allezhopp.ch"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"WWF-Lauf","url":"https://allezhopp.ch/it/eventi/wwf-lauf/","numberOfItems":2,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://allezhopp.ch/it/eventi/wwf-lauf/#wwf-lauf-liestal","item":{"@type":"Event","name":"WWF-Lauf Liestal","url":"https://allezhopp.ch/fr/evenements/wwf-lauf/#wwf-lauf-liestal","description":"WWF-Lauf Liestal est un événement de la vie locale à Liestal (BL). Prochaine édition : 10 sept. 2027. Organisation : WWF Region Basel.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Liestal","address":{"@type":"PostalAddress","addressLocality":"Liestal","addressRegion":"BL","addressCountry":"CH"},"geo":{"@type":"GeoCoordinates","latitude":47.4853,"longitude":7.7255}},"organizer":{"@type":"Organization","name":"WWF Region Basel","url":"https://www.wwf-bs.ch/"},"startDate":"2027-09-10","endDate":"2027-09-10","image":["https://www.wwf-bs.ch/fileadmin/_processed_/d/f/csm_20230905_AnnaKropf_emotionphoto-ch_WWFRegionBasel__17__c16ece2622.jpg"]}},{"@type":"ListItem","position":2,"url":"https://allezhopp.ch/it/eventi/wwf-lauf/#wwf-lauf-basel","item":{"@type":"Event","name":"WWF-Lauf Basel","url":"https://allezhopp.ch/fr/evenements/wwf-lauf/#wwf-lauf-basel","description":"WWF-Lauf Basel est un événement de la vie locale à Bâle (BS). Prochaine édition : 26 mai – 17 sept. 2027. Organisation : WWF Region Basel.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Basel","address":{"@type":"PostalAddress","addressLocality":"Basel","addressRegion":"BS","addressCountry":"CH"},"geo":{"@type":"GeoCoordinates","latitude":47.55696,"longitude":7.58477}},"organizer":{"@type":"Organization","name":"WWF Region Basel","url":"https://www.wwf-bs.ch/"},"startDate":"2027-05-26","endDate":"2027-09-17","image":["https://www.wwf-bs.ch/fileadmin/_processed_/d/f/csm_20230905_AnnaKropf_emotionphoto-ch_WWFRegionBasel__17__c16ece2622.jpg"]}}]}</script>
@@ -58,44 +58,44 @@
   </defs>
 </svg>
 
+<header class="top">
+  <a class="brand" href="/it/" aria-label="AllezHopp">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle class="f-c1" cx="19" cy="17" r="7"/>
+      <rect class="f-c1" x="12" y="27" width="14" height="30" rx="7"/>
+      <path class="s-c1" d="M23 31 31.5 13" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+      <circle class="f-c2" cx="45" cy="17" r="7"/>
+      <rect class="f-c2" x="38" y="27" width="14" height="30" rx="7"/>
+      <path class="s-c2" d="M41 31 32.5 13" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+      <path class="s-acc" d="M32 7V2M26 8l-3-3M38 8l3-3" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </svg>
+    <span class="wordmark"><span class="a">Allez</span><span class="h">Hopp</span></span>
+  </a>
+  <div class="top-actions">
+  <div class="theme-switch" id="theme-switch" role="group" aria-label="Tema di visualizzazione">
+    <button type="button" id="theme-auto" data-themeopt="auto" data-tlabel="themeAuto" aria-pressed="true" aria-label="Automatico (come il tuo dispositivo)" title="Automatico (come il tuo dispositivo)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+    </button>
+    <button type="button" id="theme-light" data-themeopt="light" data-tlabel="themeLight" aria-pressed="false" aria-label="Chiaro" title="Chiaro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    </button>
+    <button type="button" id="theme-dark" data-themeopt="dark" data-tlabel="themeDark" aria-pressed="false" aria-label="Scuro" title="Scuro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+  <div class="lang-select">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+    <select id="lang-select" aria-label="Langue · Sprache · Lingua · Language">
+      <option value="fr" lang="fr">Français</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="it" lang="it" selected>Italiano</option>
+      <option value="en" lang="en">English</option>
+    </select>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+  </div>
+</header>
 <div class="wrap">
-  <header class="top">
-    <a class="brand" href="/it/" aria-label="AllezHopp">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <circle class="f-c1" cx="19" cy="17" r="7"/>
-        <rect class="f-c1" x="12" y="27" width="14" height="30" rx="7"/>
-        <path class="s-c1" d="M23 31 31.5 13" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-        <circle class="f-c2" cx="45" cy="17" r="7"/>
-        <rect class="f-c2" x="38" y="27" width="14" height="30" rx="7"/>
-        <path class="s-c2" d="M41 31 32.5 13" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-        <path class="s-acc" d="M32 7V2M26 8l-3-3M38 8l3-3" stroke-width="3" stroke-linecap="round" fill="none"/>
-      </svg>
-      <span class="wordmark"><span class="a">Allez</span><span class="h">Hopp</span></span>
-    </a>
-    <div class="top-actions">
-    <div class="theme-switch" id="theme-switch" role="group" aria-label="Tema di visualizzazione">
-      <button type="button" id="theme-auto" data-themeopt="auto" data-tlabel="themeAuto" aria-pressed="true" aria-label="Automatico (come il tuo dispositivo)" title="Automatico (come il tuo dispositivo)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
-      </button>
-      <button type="button" id="theme-light" data-themeopt="light" data-tlabel="themeLight" aria-pressed="false" aria-label="Chiaro" title="Chiaro">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
-      </button>
-      <button type="button" id="theme-dark" data-themeopt="dark" data-tlabel="themeDark" aria-pressed="false" aria-label="Scuro" title="Scuro">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-      </button>
-    </div>
-    <div class="lang-select">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
-      <select id="lang-select" aria-label="Langue · Sprache · Lingua · Language">
-        <option value="fr" lang="fr">Français</option>
-        <option value="de" lang="de">Deutsch</option>
-        <option value="it" lang="it" selected>Italiano</option>
-        <option value="en" lang="en">English</option>
-      </select>
-      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-    </div>
-    </div>
-  </header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
@@ -171,7 +171,7 @@
 <script id="ev-data" type="application/json">{"group":"wwf-lauf","name":"WWF-Lauf","category":"community","organizer":"WWF Region Basel","url":"https://allezhopp.ch/it/eventi/wwf-lauf/","places":[{"event_id":"038c0567-7c63-57ad-94ab-64e1c98dd54c","campaign_id":"5baaf4f9-9d3c-54f6-9b20-8cb906091806","slug":"wwf-lauf-liestal","canton":"BL","status":"unknown","application_url":"https://www.wwf-bs.ch/aktiv-werden/aktiv-werden/mitmachen","event_url":"https://www.wwf-bs.ch/aktiv-werden/agenda","verified_at":"2026-12-14T22:35:00+01:00"},{"event_id":"9111905b-4f3f-5c6f-8eee-e8842853dc54","campaign_id":"bb57caf1-e0be-5f56-8261-306f0acbd881","slug":"wwf-lauf-basel","canton":"BS","status":"unknown","application_url":"https://www.wwf-bs.ch/aktiv-werden/aktiv-werden/mitmachen","event_url":"https://www.wwf-bs.ch/aktiv-werden/agenda","verified_at":"2026-12-14T22:35:00+01:00"}],"tr":{"wwf-lauf-liestal:roles":{"de":"Verschiedene Einsätze vor, während und nach dem Rennen","it":"Compiti vari prima, durante e dopo la gara","en":"Various tasks before, during and after the race"},"wwf-lauf-liestal:commitment":{"de":"Anmeldung über «Jetzt dem Freiwilligen-Team beitreten» auf der Seite Mitmachen","it":"Iscrizione tramite «Jetzt dem Freiwilligen-Team beitreten» sulla pagina Mitmachen","en":"Registration via \"Jetzt dem Freiwilligen-Team beitreten\" on the Mitmachen page"},"wwf-lauf-basel:roles":{"de":"Verschiedene Einsätze vor, während und nach den Rennen","it":"Compiti vari prima, durante e dopo le gare","en":"Various tasks before, during and after the races"},"wwf-lauf-basel:commitment":{"de":"Anmeldung über «Jetzt dem Freiwilligen-Team beitreten» auf der Seite Mitmachen","it":"Iscrizione tramite «Jetzt dem Freiwilligen-Team beitreten» sulla pagina Mitmachen","en":"Registration via \"Jetzt dem Freiwilligen-Team beitreten\" on the Mitmachen page"}}}</script>
 <script src="/assets/i18n.js?v=21"></script>
 <script src="/assets/i18n-event.js?v=5"></script>
-<script src="/assets/paths.js?v=2"></script>
+<script src="/assets/paths.js?v=3"></script>
 <script src="/assets/common.js?v=11"></script>
 <script src="/assets/place-names.js?v=1"></script>
 <script src="/assets/event.js?v=4"></script>

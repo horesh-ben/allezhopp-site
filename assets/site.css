@@ -103,6 +103,8 @@ svg { display: block; }
 
 /* ---------- Header (all pages) ---------- */
 .top { display: flex; align-items: center; gap: 16px; padding-block: 20px; }
+/* Same box as the home page bar (.container) on every page: the body has 20px side padding outside the home page. */
+body:not(.home) > .top { width: min(100% + 40px - 2 * var(--gutter), var(--content-max)); margin-inline: auto; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
 .brand svg { width: 40px; height: 40px; }
 .wordmark { font-family: var(--f-display); font-weight: 800; font-size: 24px; letter-spacing: var(--display-track, -.02em); line-height: 1; }
@@ -141,7 +143,7 @@ svg { display: block; }
 .nav-toggle[aria-expanded="true"] .l3 { transform: translateY(-5px) rotate(-45deg); }
 
 /* Header over the home-page photo */
-.top.on-photo { position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding-block: 18px; color: var(--ink); }
+.top.on-photo { position: absolute; top: 0; left: 0; right: 0; z-index: 5; color: var(--ink); }
 .top.on-photo .nav a { color: #fff; opacity: .92; text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
 .top.on-photo .nav a:hover { background: rgba(255, 255, 255, .12); opacity: 1; }
 .top.on-photo .theme-switch { background: rgba(11, 31, 45, .62); border-color: rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }

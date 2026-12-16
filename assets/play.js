@@ -321,11 +321,11 @@
     next.textContent = i + 1 >= P.ROUNDS ? tt.plFinish : tt.plNext;
     map.reveal({ lat: r.lat, lon: r.lon }, ev, animate);
     if (animate && !REDUCED) countUp($id("pl-pts-n"), r.pts, 900);
-    if (animate && r.pts >= 4000) confetti(r.pts >= 4500 ? 36 : 22);
+    if (animate && P.tile(r.pts) === "🟩") confetti(r.km <= 20 ? 36 : 22);   // green: within 40 km
     $id("pl-feedback").focus({ preventScroll: true });
   }
   const roundEmoji = p => p >= 4500 ? "🎯" : p >= 3500 ? "🔥" : p >= 2000 ? "👏" : p >= 800 ? "🙂" : "🧭";
-  const doneEmoji = s => s >= 20000 ? "🏆" : s >= 15000 ? "🎉" : s >= 10000 ? "🌟" : s >= 5000 ? "🧭" : "🎒";
+  const doneEmoji = s => ["🏆", "🎉", "🌟", "🧭", "🎒"][P.totalLevel(s)];
   /* A short burst of confetti for a great round or game (none when the system asks for less motion). */
   function confetti(n) {
     if (REDUCED) return;
@@ -374,7 +374,7 @@
     save();
     track("Game complete", { mode: G.mode, score: P.totalBand(total) });
     renderDone(G);
-    if (total >= 15000) confetti(60);
+    if (P.totalLevel(total) <= 1) confetti(60);   // 22,000 and more
   }
 
   function renderDone(g) {
@@ -382,7 +382,7 @@
     const tt = t(), total = g.rounds.reduce((s, r) => s + r.pts, 0);
     show("done");
     $id("pl-done-mode").textContent = g.mode === "daily" ? tt.plDailyTitle(g.number) : tt.plModePractice;
-    $id("pl-done-title-t").textContent = tt.plDoneTitleFor(total);
+    $id("pl-done-title-t").textContent = tt.plDoneTitles[P.totalLevel(total)];
     $id("pl-done-emoji").textContent = doneEmoji(total);
     $id("pl-done-total").textContent = nf(total);
     $id("pl-done-max").textContent = nf(25000);

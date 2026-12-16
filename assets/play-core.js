@@ -3,13 +3,15 @@
    - Swiss coordinates: the map (assets/play/switzerland.svg, operations/game/make_map.py) is drawn in LV95,
      1 unit = 1 km, x = E − 2'480'000 m, y = 1'302'000 m − N. toMap / fromMap convert to and from latitude/longitude
      with swisstopo's approximate formulas (about 1 m).
-   - Distance: great-circle (haversine) in km. Score per round: round(5000 × e^(−km / 50)), from 0 to 5000;
-     the daily files name the rule ("exp50-v1"), and a rule never changes during a day's game.
+   - Distance: great-circle (haversine) in km. Score per round: round(5000 × e^(−(km / 95)⁴)), from 0 to 5000:
+     almost full points up to about 40 km (4999 at 10 km, 4990 at 20 km, 4845 at 40 km), then a fast drop
+     (3024 at 80 km, 392 at 120 km). The daily files name the rule ("plateau95-v2"); an unknown name uses it too.
+   - Tiles: 🟩 up to 40 km, 🟨 up to 80 km, 🟧 up to 120 km, 🟥 beyond, read from the points.
    - Day: the Swiss calendar date (Europe/Zurich), the key of the daily game. */
 const PLAY = (function () {
   const MAP = { x0: 2480000, y0: 1302000, w: 358, h: 232 };
-  const SCORING = { "exp50-v1": { max: 5000, scaleKm: 50 } };
-  const DEFAULT_SCORING = "exp50-v1";
+  const SCORING = { "plateau95-v2": { max: 5000, scaleKm: 95, power: 4 } };
+  const DEFAULT_SCORING = "plateau95-v2";
   const ROUNDS = 5;
 
   function toMap(lat, lon) {
@@ -39,18 +41,26 @@ const PLAY = (function () {
   function roundScore(km, rule) {
     const s = SCORING[rule || DEFAULT_SCORING] || SCORING[DEFAULT_SCORING];
     if (!Number.isFinite(km) || km < 0) return 0;
-    return Math.max(0, Math.min(s.max, Math.round(s.max * Math.exp(-km / s.scaleKm))));
+    return Math.max(0, Math.min(s.max, Math.round(s.max * Math.exp(-Math.pow(km / s.scaleKm, s.power)))));
   }
 
-  /* Share tile per round (spoiler-free), and its plain-text word for screen readers. */
+  /* Share tile per round (spoiler-free): the points at 40, 80 and 120 km are the limits. */
+  const CUTS = [40, 80, 120].map(km => roundScore(km));
   function tile(points) {
-    return points >= 4000 ? "🟩" : points >= 2500 ? "🟨" : points >= 1000 ? "🟧" : "🟥";
+    return points >= CUTS[0] ? "🟩" : points >= CUTS[1] ? "🟨" : points >= CUTS[2] ? "🟧" : "🟥";
   }
+  /* Analytics band per round: the tile's distance range. */
   function band(points) {
-    return points >= 4000 ? "4000+" : points >= 2500 ? "2500-3999" : points >= 1000 ? "1000-2499" : "0-999";
+    return points >= CUTS[0] ? "0-40km" : points >= CUTS[1] ? "40-80km" : points >= CUTS[2] ? "80-120km" : "120km+";
+  }
+  /* Game level from the total, 0 (best) to 4: it picks the end title, its emoji and the analytics band. */
+  const TOTALS = [24000, 22000, 18000, 12000];
+  function totalLevel(total) {
+    const i = TOTALS.findIndex(t => total >= t);
+    return i < 0 ? TOTALS.length : i;
   }
   function totalBand(total) {
-    return total >= 20000 ? "20000+" : total >= 15000 ? "15000-19999" : total >= 10000 ? "10000-14999" : total >= 5000 ? "5000-9999" : "0-4999";
+    return ["24000+", "22000-23999", "18000-21999", "12000-17999", "0-11999"][totalLevel(total)];
   }
 
   /* The Swiss date (YYYY-MM-DD) at instant d. */
@@ -119,7 +129,7 @@ const PLAY = (function () {
     return { city: best.city, km: best.km, dir };
   }
 
-  return { MAP, ROUNDS, DEFAULT_SCORING, toMap, fromMap, distanceKm, roundScore, tile, band, totalBand, swissDate, addDays, rng,
+  return { MAP, ROUNDS, DEFAULT_SCORING, toMap, fromMap, distanceKm, roundScore, tile, band, totalLevel, totalBand, swissDate, addDays, rng,
            practicePick, addDaily, currentStreak, nearest };
 })();
 

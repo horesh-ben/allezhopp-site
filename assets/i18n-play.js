@@ -42,7 +42,8 @@ const T_PLAY = {
     plMapLabel: "Carte de la Suisse. Touchez ou cliquez pour placer votre épingle. Au clavier : flèches pour déplacer l'épingle (Maj pour aller plus loin), + et − pour zoomer, Entrée pour valider.",
     plDir: { n: "au nord", ne: "au nord-est", e: "à l'est", se: "au sud-est", s: "au sud", sw: "au sud-ouest", w: "à l'ouest", nw: "au nord-ouest" },
     plPinNear: (km, dir, city) => km < 3 ? `Épingle sur ${city}` : `Épingle à ${km} km ${dir} ${/^[AEIOUYÉÈ]/i.test(city) ? "d'" : "de "}${city}`,
-    plFeedback: p => p >= 4500 ? "Dans le mille !" : p >= 3500 ? "Excellent !" : p >= 2000 ? "Bien vu !" : p >= 800 ? "Pas si loin !" : "La Suisse réserve des surprises !",
+    // After a guess, by distance (P.roundLevel): up to 5, 20, 40, 80, 120 km, then beyond.
+    plFeedbacks: ["Dans le mille !", "Excellente estimation !", "Bien joué !", "Belle connaissance de la région !", "Un peu plus loin !", "Un nouveau lieu découvert !"],
     plAway: km => `à ${km} km de la bonne réponse`,
     plPoints: "points",
     plYourPin: "Votre épingle", plRightPlace: "Bonne réponse",
@@ -110,7 +111,8 @@ const T_PLAY = {
     plMapLabel: "Karte der Schweiz. Tippen oder klicken Sie, um Ihre Stecknadel zu setzen. Mit der Tastatur: Pfeiltasten verschieben die Nadel (mit Umschalt weiter), + und − zoomen, Eingabe bestätigt.",
     plDir: { n: "nördlich", ne: "nordöstlich", e: "östlich", se: "südöstlich", s: "südlich", sw: "südwestlich", w: "westlich", nw: "nordwestlich" },
     plPinNear: (km, dir, city) => km < 3 ? `Stecknadel auf ${city}` : `Stecknadel ${km} km ${dir} von ${city}`,
-    plFeedback: p => p >= 4500 ? "Volltreffer!" : p >= 3500 ? "Ausgezeichnet!" : p >= 2000 ? "Gut getippt!" : p >= 800 ? "Gar nicht so weit!" : "Die Schweiz ist voller Überraschungen!",
+    // After a guess, by distance (P.roundLevel): up to 5, 20, 40, 80, 120 km, then beyond.
+    plFeedbacks: ["Volltreffer!", "Ausgezeichnet getippt!", "Gut gemacht!", "Gute Ortskenntnis!", "Etwas weiter weg!", "Einen neuen Ort entdeckt!"],
     plAway: km => `${km} km von der richtigen Antwort entfernt`,
     plPoints: "Punkte",
     plYourPin: "Ihr Tipp", plRightPlace: "Richtige Antwort",
@@ -178,7 +180,8 @@ const T_PLAY = {
     plMapLabel: "Carta della Svizzera. Tocca o clicca per mettere la puntina. Da tastiera: frecce per spostare la puntina (Maiusc per andare più lontano), + e − per lo zoom, Invio per confermare.",
     plDir: { n: "a nord", ne: "a nord-est", e: "a est", se: "a sud-est", s: "a sud", sw: "a sud-ovest", w: "a ovest", nw: "a nord-ovest" },
     plPinNear: (km, dir, city) => km < 3 ? `Puntina su ${city}` : `Puntina a ${km} km ${dir} di ${city}`,
-    plFeedback: p => p >= 4500 ? "Centro perfetto!" : p >= 3500 ? "Eccellente!" : p >= 2000 ? "Ben fatto!" : p >= 800 ? "Non così lontano!" : "La Svizzera è piena di sorprese!",
+    // After a guess, by distance (P.roundLevel): up to 5, 20, 40, 80, 120 km, then beyond.
+    plFeedbacks: ["Centro perfetto!", "Ottima stima!", "Ben fatto!", "Buona conoscenza della regione!", "Un po' più lontano!", "Un nuovo luogo scoperto!"],
     plAway: km => `a ${km} km dalla risposta giusta`,
     plPoints: "punti",
     plYourPin: "La tua puntina", plRightPlace: "Risposta giusta",
@@ -246,7 +249,8 @@ const T_PLAY = {
     plMapLabel: "Map of Switzerland. Tap or click to drop your pin. With the keyboard: arrow keys move the pin (Shift to move further), + and − zoom, Enter confirms.",
     plDir: { n: "north", ne: "north-east", e: "east", se: "south-east", s: "south", sw: "south-west", w: "west", nw: "north-west" },
     plPinNear: (km, dir, city) => km < 3 ? `Pin on ${city}` : `Pin ${km} km ${dir} of ${city}`,
-    plFeedback: p => p >= 4500 ? "Bullseye!" : p >= 3500 ? "Excellent!" : p >= 2000 ? "Nicely done!" : p >= 800 ? "Not that far!" : "Switzerland is full of surprises!",
+    // After a guess, by distance (P.roundLevel): up to 5, 20, 40, 80, 120 km, then beyond.
+    plFeedbacks: ["Bullseye!", "Excellent guess!", "Well done!", "Good regional knowledge!", "A little further away!", "A new place discovered!"],
     plAway: km => `${km} km from the right answer`,
     plPoints: "points",
     plYourPin: "Your pin", plRightPlace: "Right answer",

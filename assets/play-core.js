@@ -7,6 +7,7 @@
      almost full points up to about 40 km (4999 at 10 km, 4990 at 20 km, 4845 at 40 km), then a fast drop
      (3024 at 80 km, 392 at 120 km). The daily files name the rule ("plateau95-v2"); an unknown name uses it too.
    - Tiles: 🟩 up to 40 km, 🟨 up to 80 km, 🟧 up to 120 km, 🟥 beyond, read from the points.
+   - Round message: six levels by distance, up to 5, 20, 40, 80 and 120 km, then beyond.
    - Day: the Swiss calendar date (Europe/Zurich), the key of the daily game. */
 const PLAY = (function () {
   const MAP = { x0: 2480000, y0: 1302000, w: 358, h: 232 };
@@ -52,6 +53,12 @@ const PLAY = (function () {
   /* Analytics band per round: the tile's distance range. */
   function band(points) {
     return points >= CUTS[0] ? "0-40km" : points >= CUTS[1] ? "40-80km" : points >= CUTS[2] ? "80-120km" : "120km+";
+  }
+  /* Round level by distance, 0 (best) to 5: it picks the message and emoji shown after a guess. */
+  const ROUND_KM = [5, 20, 40, 80, 120];
+  function roundLevel(km) {
+    const i = ROUND_KM.findIndex(k => km <= k);
+    return i < 0 || !Number.isFinite(km) ? ROUND_KM.length : i;
   }
   /* Game level from the total, 0 (best) to 4: it picks the end title, its emoji and the analytics band. */
   const TOTALS = [24000, 22000, 18000, 12000];
@@ -129,7 +136,7 @@ const PLAY = (function () {
     return { city: best.city, km: best.km, dir };
   }
 
-  return { MAP, ROUNDS, DEFAULT_SCORING, toMap, fromMap, distanceKm, roundScore, tile, band, totalLevel, totalBand, swissDate, addDays, rng,
+  return { MAP, ROUNDS, DEFAULT_SCORING, toMap, fromMap, distanceKm, roundScore, tile, band, roundLevel, totalLevel, totalBand, swissDate, addDays, rng,
            practicePick, addDaily, currentStreak, nearest };
 })();
 

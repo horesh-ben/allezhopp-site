@@ -298,7 +298,7 @@
         + (ev.image.credit ? `<figcaption>${esc(tt.plPhoto + tt.plSep + ev.image.credit)}</figcaption>` : "") + "</figure>" : "";
     $id("pl-panel").innerHTML = `
       <div class="pl-result">
-        <p class="pl-feedback" id="pl-feedback" tabindex="-1">${esc(tt.plFeedback(r.pts))} <span class="pl-emoji" aria-hidden="true">${roundEmoji(r.pts)}</span></p>
+        <p class="pl-feedback" id="pl-feedback" tabindex="-1"><span class="pl-emoji" aria-hidden="true">${ROUND_EMOJI[P.roundLevel(r.km)]}</span> ${esc(tt.plFeedbacks[P.roundLevel(r.km)])}</p>
         <p class="pl-pts"><span class="pl-tile" aria-hidden="true">${P.tile(r.pts)}</span><strong id="pl-pts-n">${nf(animate && !REDUCED ? 0 : r.pts)}</strong> ${esc(tt.plPoints)}</p>
         <p class="pl-away">${esc(tt.plAway(kmf(r.km)))}</p>
         <article class="pl-ev">
@@ -321,10 +321,10 @@
     next.textContent = i + 1 >= P.ROUNDS ? tt.plFinish : tt.plNext;
     map.reveal({ lat: r.lat, lon: r.lon }, ev, animate);
     if (animate && !REDUCED) countUp($id("pl-pts-n"), r.pts, 900);
-    if (animate && P.tile(r.pts) === "🟩") confetti(r.km <= 20 ? 36 : 22);   // green: within 40 km
+    if (animate && P.roundLevel(r.km) <= 2) confetti([48, 34, 22][P.roundLevel(r.km)]);   // within 40 km
     $id("pl-feedback").focus({ preventScroll: true });
   }
-  const roundEmoji = p => p >= 4500 ? "🎯" : p >= 3500 ? "🔥" : p >= 2000 ? "👏" : p >= 800 ? "🙂" : "🧭";
+  const ROUND_EMOJI = ["🎯", "🌟", "👏", "🧭", "🏔️", "💡"];   // by P.roundLevel, like tt.plFeedbacks
   const doneEmoji = s => ["🏆", "🎉", "🌟", "🧭", "🎒"][P.totalLevel(s)];
   /* A short burst of confetti for a great round or game (none when the system asks for less motion). */
   function confetti(n) {

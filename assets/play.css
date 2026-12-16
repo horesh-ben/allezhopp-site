@@ -137,6 +137,8 @@
 .pm-city.r2 { display: none; }
 .pl-map.zoomed .pm-city.r2 { display: inline; }
 .pl-map .pm-city.near { display: none; }
+/* No town names while guessing: they would point straight at the answer. They come back with the reveal. */
+.pl-map.guessing .pm-cities { display: none; }
 .pm-pin { fill: var(--pin); stroke: #fff; stroke-width: 2; }
 .pm-pin-dot { fill: #fff; }
 .pm-ans-ring { fill: color-mix(in srgb, var(--ans) 18%, transparent); stroke: var(--ans); stroke-width: 3; }

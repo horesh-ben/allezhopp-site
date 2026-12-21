@@ -21,3 +21,10 @@ jobs:
           echo "::notice title=send-emails::HTTP $code $(head -c 300 out.json)"
           # 404 = function not deployed yet; anything else non-200 is a real problem worth a red mark.
           [ "$code" = "200" ] || [ "$code" = "404" ]
+          # A 200 answer can still report e-mails that could not be sent (e.g. the e-mail service refusing the request):
+          # fail the run so it shows red and GitHub e-mails the owner. Details: Supabase → Edge Functions → send-emails → Logs.
+          failed=$(sed -n 's/.*"failed":\([0-9]*\).*/\1/p' out.json)
+          if [ "${failed:-0}" -gt 0 ]; then
+            echo "::error title=send-emails::$failed e-mail(s) could not be sent. See Supabase → Edge Functions → send-emails → Logs."
+            exit 1
+          fi

@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "source": "https://allezhopp.ch",
  "about": "Events in Switzerland that recruit volunteers, checked on the organizers' own pages. status_at_build is the status when this file was built; 'open' is only reliable for 72 hours after verified_at. Live status: MCP server https://rnwecpchtrzkbrnkdhvt.supabase.co/functions/v1/mcp or https://allezhopp.ch/llms.txt. People apply on apply_url (the organizer's site).",
- "count": 326,
+ "count": 325,
  "events": [
   {
    "id": "2e1d42d6-3ba1-5fb0-a1c1-375822e698bc",
@@ -218,42 +218,6 @@
     "de": "https://allezhopp.ch/de/veranstaltungen/terre-des-hommes/#terre-des-hommes-freiwilligengruppe-zug",
     "it": "https://allezhopp.ch/it/eventi/terre-des-hommes/#terre-des-hommes-freiwilligengruppe-zug",
     "en": "https://allezhopp.ch/en/events/terre-des-hommes/#terre-des-hommes-freiwilligengruppe-zug"
-   }
-  },
-  {
-   "id": "040b9ea3-bf8b-58f8-a32f-fca7aed4afc5",
-   "event_id": "7fff208e-99fe-5ee3-88fa-52f3d419f521",
-   "name": "Emballage cadeaux solidaire – Fnac Cornavin",
-   "category": "community",
-   "canton": "GE",
-   "town": "Genève",
-   "venue": "Fnac Cornavin, rue de Cornavin 6",
-   "edition": "Noël 2026",
-   "event_start": "2026-11-16",
-   "event_end": "2026-12-25",
-   "date_precision": "day",
-   "volunteer_start": "2026-11-16",
-   "volunteer_end": "2026-12-25",
-   "application_deadline": "2026-10-14",
-   "status_at_build": "closed",
-   "verified_at": "2026-10-21T07:58:00+02:00",
-   "announced_opening": null,
-   "apply_url": "https://www.benevolatgeneve.ch/annonce/actioneducation/emballage-cadeaux-solidaire-a-la-fnac-cornavin_1765",
-   "registration_via": null,
-   "roles": "Emballer les achats des clients, présenter l'association, récolter les dons (espèces ou TWINT)",
-   "commitment": "Au moins 3 h au total, créneaux de 2-3 h entre 9 h et 19 h; formation de 2-3 h entre le 15 oct. et le 15 nov.; attestation",
-   "min_age": null,
-   "organizer": "Action Education Suisse",
-   "organizer_url": "https://action-education-suisse.org/",
-   "event_url": "https://action-education-suisse.org/",
-   "evidence_quote": "Cette annonce n’est plus disponible",
-   "evidence_url": "https://www.benevolatgeneve.ch/annonce/actioneducation/emballage-cadeaux-solidaire-a-la-fnac-cornavin_1765",
-   "page_url": "https://allezhopp.ch/fr/evenements/emballage-cadeaux-solidaire-fnac-cornavin/",
-   "page_urls": {
-    "fr": "https://allezhopp.ch/fr/evenements/emballage-cadeaux-solidaire-fnac-cornavin/",
-    "de": "https://allezhopp.ch/de/veranstaltungen/emballage-cadeaux-solidaire-fnac-cornavin/",
-    "it": "https://allezhopp.ch/it/eventi/emballage-cadeaux-solidaire-fnac-cornavin/",
-    "en": "https://allezhopp.ch/en/events/emballage-cadeaux-solidaire-fnac-cornavin/"
    }
   },
   {

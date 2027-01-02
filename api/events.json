@@ -1,8 +1,8 @@
 {
- "generated": "2027-01-01",
+ "generated": "2027-01-02",
  "source": "https://allezhopp.ch",
  "about": "Events in Switzerland that recruit volunteers, checked on the organizers' own pages. status_at_build is the status when this file was built; 'open' is only reliable for 72 hours after verified_at. Live status: MCP server https://rnwecpchtrzkbrnkdhvt.supabase.co/functions/v1/mcp or https://allezhopp.ch/llms.txt. People apply on apply_url (the organizer's site).",
- "count": 298,
+ "count": 296,
  "events": [
   {
    "id": "1ab1637b-24eb-50e8-96f7-581c6fd33473",
@@ -221,42 +221,6 @@
    }
   },
   {
-   "id": "e9a70368-74f2-5c46-916c-0baecdb09b2f",
-   "event_id": "769d1890-aec4-512b-b330-e2b86661f999",
-   "name": "Nez Rouge Nord Vaudois",
-   "category": "community",
-   "canton": "VD",
-   "town": "Yverdon-les-Bains",
-   "venue": "Nord vaudois",
-   "edition": "2026",
-   "event_start": "2026-12-04",
-   "event_end": "2027-01-01",
-   "date_precision": "day",
-   "volunteer_start": "2026-12-04",
-   "volunteer_end": "2027-01-01",
-   "application_deadline": null,
-   "status_at_build": "open",
-   "verified_at": "2027-01-01T07:48:10+01:00",
-   "announced_opening": null,
-   "apply_url": "https://nord-vaudois.volreg.ch/fr/signup",
-   "registration_via": null,
-   "roles": "Équipes de raccompagnement (2-3 personnes), vente promotionnelle, transport de véhicules, repas et logistique",
-   "commitment": "Nuits choisies pendant l'opération; aussi des soirées d'entreprise en novembre",
-   "min_age": null,
-   "organizer": "Nez Rouge Nord Vaudois",
-   "organizer_url": "https://nezrouge-les-bains.ch/",
-   "event_url": "https://nezrouge-les-bains.ch/",
-   "evidence_quote": "Le bonheur se partage : devenez bénévole",
-   "evidence_url": "https://nezrouge-les-bains.ch/benevoles/",
-   "page_url": "https://allezhopp.ch/fr/evenements/nez-rouge/#nez-rouge-nord-vaudois",
-   "page_urls": {
-    "fr": "https://allezhopp.ch/fr/evenements/nez-rouge/#nez-rouge-nord-vaudois",
-    "de": "https://allezhopp.ch/de/veranstaltungen/nez-rouge/#nez-rouge-nord-vaudois",
-    "it": "https://allezhopp.ch/it/eventi/nez-rouge/#nez-rouge-nord-vaudois",
-    "en": "https://allezhopp.ch/en/events/nez-rouge/#nez-rouge-nord-vaudois"
-   }
-  },
-  {
    "id": "26c423d9-c3e4-574a-907b-1bdb92badb23",
    "event_id": "903249e5-5c5b-5f6a-a104-537c723bf1eb",
    "name": "Feu Solidarité Bessières",
@@ -326,42 +290,6 @@
     "de": "https://allezhopp.ch/de/veranstaltungen/noel-solidaire-region-sion/",
     "it": "https://allezhopp.ch/it/eventi/noel-solidaire-region-sion/",
     "en": "https://allezhopp.ch/en/events/noel-solidaire-region-sion/"
-   }
-  },
-  {
-   "id": "35749d2f-a27b-5429-80c9-41aca01b36b8",
-   "event_id": "fcf17fd2-e363-5b8b-8186-74cbb7ca520e",
-   "name": "Neujahrsmarathon Zürich",
-   "category": "sport",
-   "canton": "ZH",
-   "town": "Schlieren",
-   "venue": "Sporthalle Unterrohr, Schlieren (parcours le long de la Limmat)",
-   "edition": "2027",
-   "event_start": "2026-12-31",
-   "event_end": "2027-01-01",
-   "date_precision": "day",
-   "volunteer_start": "2026-12-30",
-   "volunteer_end": "2027-01-01",
-   "application_deadline": null,
-   "status_at_build": "open",
-   "verified_at": "2026-12-31T07:48:08+01:00",
-   "announced_opening": null,
-   "apply_url": "https://www.neujahrsmarathon.ch/helfer/",
-   "registration_via": null,
-   "roles": "Montage, remise des dossards, stand de fête et buffet de gâteaux, stand d'information, consigne, boutique, démontage ; à l'extérieur : guidage des voitures et circulation, signaleurs sur le parcours, ravitaillement et restauration à l'arrivée, cyclistes ouvreurs et serre-file",
-   "commitment": "Repas offert, t-shirt de bénévole à garder et invitation à une fête des bénévoles ; briefing avant chaque service, aucune formation requise. Montage le 30.12 (env. 11h–18h), démontage le 1.1 (dès 5h)",
-   "min_age": null,
-   "organizer": "Neujahrsmarathon Zürich",
-   "organizer_url": "https://www.neujahrsmarathon.ch/",
-   "event_url": "https://www.neujahrsmarathon.ch/",
-   "evidence_quote": "Hast du Interesse, in der kommenden Silvesternacht deinen Teil zum Gelingen",
-   "evidence_url": "https://www.neujahrsmarathon.ch/helfer/",
-   "page_url": "https://allezhopp.ch/fr/evenements/neujahrsmarathon-zurich/",
-   "page_urls": {
-    "fr": "https://allezhopp.ch/fr/evenements/neujahrsmarathon-zurich/",
-    "de": "https://allezhopp.ch/de/veranstaltungen/neujahrsmarathon-zurich/",
-    "it": "https://allezhopp.ch/it/eventi/neujahrsmarathon-zurich/",
-    "en": "https://allezhopp.ch/en/events/neujahrsmarathon-zurich/"
    }
   },
   {
